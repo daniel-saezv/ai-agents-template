@@ -4,7 +4,7 @@
 
 Version: 2026-12-27
 
-This part is copied verbatim from [ai-agents-template](https://github.com/daniel-saezv/ai-agents-template); do not edit it in a project, and put exceptions under "This project", which wins on conflict.
+This part is copied verbatim from [ai-agents-template](https://github.com/daniel-saezv/ai-agents-template); in a project, change it only by replacing it whole with a newer copy from there. Only what is written under "Exceptions to the general rules" wins over it.
 
 ### Work
 
@@ -17,7 +17,7 @@ This part is copied verbatim from [ai-agents-template](https://github.com/daniel
 
 ### Tests
 
-7. Test what the user can observe, not internals. Extend the existing test that covers the behaviour before creating another.
+7. Test what the user can observe, not internals. If a test already covers that behaviour, extend it instead of adding another.
 8. While working, run only the tests for what you touched. Run the full suite once at the end, or leave it to CI if CI runs all of it.
 9. If a check fails, fix the cause before running it again. If it fails twice, stop and report. Never bypass commit or push checks.
 
@@ -50,4 +50,4 @@ Some rules are adapted from [pstack](https://github.com/cursor/plugins/tree/main
   - Code: [FILL IN: language]
   - Docs: [FILL IN: language]
   - Conversation: [FILL IN: language]
-- Exceptions to the general rules: [FILL IN: rule number and exception, or "none"]
+- Exceptions to the general rules: [FILL IN: rule number and what applies instead of it, or "none"]

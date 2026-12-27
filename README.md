@@ -8,10 +8,12 @@ Click **Use this template** on GitHub, fill in "This project" in `AGENTS.md`, an
 
 ## Existing repository
 
-Copy `AGENTS.md` and `CLAUDE.md`, then fill in "This project". If the project already has an `AGENTS.md`, keep its content under "This project".
+1. Set aside the project-specific notes in its `AGENTS.md` and `CLAUDE.md`.
+2. Copy `AGENTS.md` and `CLAUDE.md` from here, and `.github/PULL_REQUEST_TEMPLATE.md` if the project has none.
+3. Fill in "This project" and put only those notes under it. Deliberate differences from "General" go under "Exceptions to the general rules"; drop old general rules that "General" replaces. Claude-only notes may stay in `CLAUDE.md` below the import line.
 
 ## Update
 
-When "General" changes here, replace that part and its date in each project through a small pull request.
+When "General" changes here, update each project through a small pull request: replace from `## General` up to the line before `## This project`, and leave "This project" unchanged.
 
 `CLAUDE.md` imports `AGENTS.md` instead of being a symlink because symlinks break in Windows clones.
