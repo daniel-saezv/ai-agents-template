@@ -1,35 +1,53 @@
 # AGENTS.md
 
-## Rules
+## General
 
-1. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or "it compiles."
-2. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.
-3. Remove dead code, redundant validators, and stub references first, then build on the simpler base.
-4. Bias toward deletion and the smallest change that solves the problem.
-5. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change.
-6. Keep a test that catches the first edit and survives the second. Rewrite or delete the rest.
-7. Rename, extract, type, or rearchitecture so the behavior is obvious without prose.
-8. Concentrate guards at system boundaries (CLI, config, network, external APIs). Trust internal types and keep business logic in pure functions.
-9. Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.
-10. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself. Each commit lands on its own.
-11. Before you trust, report, or act on a measured number, find what limits it, and rule out that it measured something other than the work you think.
-12. Encode a repeated correction as a lint, metadata flag, runtime check, or script instead of more text.
-13. Write the real symbol, file, flag, or command name, not a synonym or a description of it, and make every count or tree claim true at the commit that lands it.
-14. A PR body is a briefing a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
-15. Cut every word that does no work in documentation, PR descriptions, and commit messages.
-16. Product direction comes from the human. Proceed on reversible work and present the result. Confirm only irreversible actions.
-17. Environment setup lives in `scripts/setup` and is idempotent. Each cloud agent provider wrapper only calls that script. When dependencies, the toolchain, or startup steps change, update the script and check that the wrappers still work. If the project uses a provider that has no wrapper, add one.
-18. When adding or upgrading a dependency, package, or framework, use its latest stable release. Check the current release in the registry or official docs; do not rely on a remembered version.
-19. In Node projects, use pnpm: `pnpm install`, `pnpm add`, `pnpm run`, and commit `pnpm-lock.yaml`. Do not add `package-lock.json`.
+Version: 2026-12-27
 
-## Skills
+This part is copied verbatim from [ai-agents-template](https://github.com/daniel-saezv/ai-agents-template); in a project, change it only by replacing it whole with a newer copy from there. Only what is written under "Exceptions to the general rules" wins over it.
 
-This template ships `project-setup` and `agent-environment` in `.agents/skills/`. `.claude/skills/` links to those folders so Claude Code loads the same skills.
+### Work
 
-## Credit
+1. Verify the real result: run the feature, read the actual output, inspect the diff. Compiling is not enough.
+2. Fix the cause, not the symptom.
+3. Make the smallest change that solves the problem, and remove what it leaves unused.
+4. Write code that explains itself. Comment only why, when the code cannot say it.
+5. When adding or upgrading a dependency, use its latest stable release, checked in the registry or official docs, not from memory. In Node projects, use pnpm.
+6. Use the real names of files, commands and symbols, and cut filler from docs, commits and pull requests.
 
-Rules 1 to 16 are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license.
+### Tests
+
+7. Test what the user can observe, not internals. If a test already covers that behaviour, extend it instead of adding another.
+8. While working, run only the tests for what you touched. Run the full suite once at the end, or leave it to CI if CI runs all of it.
+9. If a check fails, fix the cause before running it again. If it fails twice, stop and report. Never bypass commit or push checks.
+
+### Shared computer
+
+10. Never open, focus or activate desktop windows: run tests and apps headless or in the background.
+11. Run at most two test processes at once, always with a time limit.
+12. Before finishing, stop everything you started and delete temporary files.
+13. Take screenshots and recordings only with sample data.
+
+### Delivery
+
+14. One small change per branch and pull request. Say what was not tested.
+15. Commit, push and open pull requests on your own branch without asking. Merge only when the owner approves it.
+16. Do not edit AGENTS.md unless asked.
+
+Some rules are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license.
 
 ## This project
 
-The `project-setup` skill fills this section on the first task in the repository.
+- What it is: [FILL IN: one or two sentences]
+- Commands:
+  - Install: [FILL IN: command]
+  - Run: [FILL IN: command]
+  - Test one: [FILL IN: command]
+  - Test all: [FILL IN: command]
+- Architecture: [FILL IN: main parts and where they live]
+- Decisions: [FILL IN: choices already made and why]
+- Language:
+  - Code: [FILL IN: language]
+  - Docs: [FILL IN: language]
+  - Conversation: [FILL IN: language]
+- Exceptions to the general rules: [FILL IN: rule number and what applies instead of it, or "none"]
