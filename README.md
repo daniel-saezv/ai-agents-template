@@ -9,7 +9,7 @@ Click **Use this template** on GitHub, fill in "This project" in `AGENTS.md`, an
 ## Existing repository
 
 1. Set aside the project-specific notes in its `AGENTS.md` and `CLAUDE.md`.
-2. Copy `AGENTS.md` and `CLAUDE.md` from here, and `.github/PULL_REQUEST_TEMPLATE.md` if the project has none.
+2. If `CLAUDE.md` is a symlink, delete the link first. Copy `AGENTS.md` and `CLAUDE.md` from here, and `.github/PULL_REQUEST_TEMPLATE.md` if the project has none.
 3. Fill in "This project" and put only those notes under it. Deliberate differences from "General" go under "Exceptions to the general rules"; drop old general rules that "General" replaces. Claude-only notes may stay in `CLAUDE.md` below the import line.
 
 ## Update
