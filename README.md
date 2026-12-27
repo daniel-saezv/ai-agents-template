@@ -1,26 +1,17 @@
-# Template for repositories that use agents
+# ai-agents-template
 
-Start a new repository with **Use this template** on GitHub. It works with Cursor, GitHub Copilot, Codex, Gemini CLI, and Claude Code.
+Shared rules for coding agents, in `AGENTS.md`, plus a pull request template.
 
-## First step
+## New repository
 
-Ask the agent to run the **project-setup** skill. It reads this repository, fills in **This project** in `AGENTS.md`, replaces this README, and proposes CI and Dependabot from the stack it finds.
+Click **Use this template** on GitHub, fill in "This project" in `AGENTS.md`, and replace this README with the project's own.
 
-## What is in the template
+## Existing repository
 
-- `scripts/setup` is the idempotent environment setup. Each cloud agent provider wrapper only calls this script.
-- `AGENTS.md` holds the shared rules. After setup, it also holds the project facts. Those are the stack, the layout, and the commands that were run.
-- `.agents/skills/` holds `project-setup` and `agent-environment`.
-- `.claude/skills/` links to those skills so Claude Code loads them.
-- `.github/copilot-instructions.md` links to `AGENTS.md`, so Copilot reads the same rules.
-- A pull request template, and Dependabot for GitHub Actions.
+Copy `AGENTS.md` and `CLAUDE.md`, then fill in "This project". If the project already has an `AGENTS.md`, keep its content under "This project".
 
-`AGENTS.md` and `.agents/skills/` are the instruction source for Cursor, Copilot, Codex, and Gemini CLI.
+## Update
 
-## Windows and symbolic links
+When "General" changes here, replace that part and its date in each project through a small pull request.
 
-Git on Windows stores `.github/copilot-instructions.md` and `.claude/skills/*` as text files unless `core.symlinks` is true. Turn it on, then clone again.
-
-```bash
-git config --global core.symlinks true
-```
+`CLAUDE.md` imports `AGENTS.md` instead of being a symlink because symlinks break in Windows clones.
