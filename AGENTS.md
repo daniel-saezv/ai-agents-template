@@ -2,7 +2,7 @@
 
 ## General
 
-Version: 2026-12-27.2
+Version: 2026-12-27.3
 
 This part is copied verbatim from [ai-agents-template](https://github.com/daniel-saezv/ai-agents-template); in a project, change it only by replacing it whole with a newer copy from there. Only what is written under "Exceptions to the general rules" wins over it.
 
@@ -41,6 +41,10 @@ This part is copied verbatim from [ai-agents-template](https://github.com/daniel
 19. The reviewer runs the project, reports only serious problems with steps to reproduce them, and does not edit code. The author reproduces each one before fixing it.
 20. A second round, with a new reviewer, only after serious problems. Then the owner decides.
 
+### Language
+
+21. Talk to people in their language. Write code, comments, docs, commits and pull requests in English.
+
 Some rules are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license.
 
 ## This project
@@ -53,8 +57,5 @@ Some rules are adapted from [pstack](https://github.com/cursor/plugins/tree/main
   - Test all: [FILL IN: command]
 - Architecture: [FILL IN: main parts and where they live]
 - Decisions: [FILL IN: choices already made and why]
-- Language:
-  - Code: [FILL IN: language]
-  - Docs: [FILL IN: language]
-  - Conversation: [FILL IN: language]
+- Language of the product's texts: [FILL IN: language or languages, or "none"]
 - Exceptions to the general rules: [FILL IN: rule number and what applies instead of it, or "none"]
